@@ -1,0 +1,21 @@
+{
+  "short_name": "Sale POS",
+  "name": "Sale POS/Easy sale",
+  "icons": [
+    {
+      "src": "/sale/pic/iconn.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/sale/pic/iconn.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/sale/login",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "display": "standalone",
+  "orientation": "any"
+}
