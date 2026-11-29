@@ -1,40 +1,3 @@
-<style>
-td.image-cell {
-    width: 280px;
-    /* fixed width for column */
-    vertical-align: top;
-    /* align to top */
-    text-align: center;
-    /* center contents */
-    padding: 10px;
-}
-
-.image-wrapper {
-    display: flex;
-    flex-direction: column;
-    /* stack image + button vertically */
-    align-items: center;
-    /* center horizontally */
-}
-
-.product-image {
-    width: 250px;
-    /* square image */
-    height: 250px;
-    object-fit: cover;
-    /* crop to fit square */
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    /* optional shadow for style */
-}
-
-.mt-2 {
-    margin-top: 8px;
-    /* space between image and button */
-}
-</style>
-
-
 <?php 
 foreach ($Getpermission_rule as $value) {
  $arr =  json_decode($value['permission_rule']);
@@ -71,11 +34,11 @@ foreach ($Getpermission_rule as $value) {
 <button type="submit" ng-click="getlist('','1')" class="btn btn-default" placeholder="" title="<?=$lang_refresh?>"><span class="glyphicon glyphicon-refresh" aria-hidden="true"></span></button>
 </div> 
 -->
-              <div class="form-group">
+                <div class="form-group">
                     <button class="btn btn-warning" ng-click="Modaladdsizecolor()">
                         <?php echo $lang_pl_3;?></button>
-                </div> 
-                
+                </div>
+
 
 
                 <div class="form-group">
@@ -91,7 +54,7 @@ foreach ($Getpermission_rule as $value) {
 <center>
 <img ng-if="!list" src="<?php echo $base_url;?>/pic/loading.gif">
 </center> -->
-
+            <br>
 
             <?php
 
@@ -100,8 +63,6 @@ foreach ($Getpermission_rule as $value) {
 if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one let admin & vendor show delete button
 
 {?>
-
-            <br />
             <div style="float: right;">
                 <input type="checkbox" ng-model="showdeletcbut"> <?=$lang_showdel?>
             </div>
@@ -111,24 +72,15 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one let admi
             <div id="openprint_table">
 
 
-                <!-- Global toggle button -->
-                <button class="btn btn-sm" ng-class="showAllImages ? 'btn-danger' : 'btn-success'"
-                    ng-click="toggleAllImages()">
-                    {{ showAllImages ? 'ປິດຮູບທັງໝົດ' : 'ເບິ່ງຮູບທັງໝົດ' }}
-                </button>
-
 
                 <table ng-if="list" id="headerTable" class="table table-hover table-bordered" style="font-size: 14px;">
-
-
-
                     <thead>
                         <tr style="background-color: #eee;">
                             <th style="width: 50px;"><?=$lang_rank?></th>
                             <th style="text-align: center;"><?=$lang_barcode?></th>
                             <th style="text-align: center;"><?=$lang_picproduct?></th>
                             <th style="text-align: center;"><?=$lang_productname?></th>
-                            <!-- <th style="text-align: center;">ວັນໝົດອາຍຸ</th> -->
+                            <!-- <th style="text-align: center;">หมดอายุ</th> -->
                             <th style="text-align: center;"><?=$lang_detail?></th>
                             <th style="text-align: center;"><?php echo $lang_pl_4;?></th>
 
@@ -185,29 +137,26 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one let admi
                                     QRCODE </a>
 
 
-                            </td>
 
-                            <!-- update image to prevent load image much -->
 
-                            <td class="image-cell">
-                                <div class="image-wrapper">
-                                    <!-- Show button only if product_image exists -->
-                                     <!--<button class="btn btn-xs mb-2" ng-if="x.product_image"
-                                        ng-class="{'btn-success': !x.showImage, 'btn-danger': x.showImage}"
-                                        ng-click="toggleRowImage(x)">
-                                        {{ x.showImage ? 'ປິດຮູບ' : 'ເບິ່ງຮູບ' }}
-                                    </button> -->
 
-                                    <!-- Show image if global toggle OR row-level toggle is active -->
-                                    <img ng-if="(showAllImages || x.showImage) && x.product_image"
-                                        ng-src="<?php echo $base_url;?>/{{x.product_image}}" class="product-image">
-                                </div>
+
                             </td>
 
 
 
+                            <td align="center">
+                                <span ng-if="x.product_image!=''">
+                                    <center>
+                                        <img ng-src="<?php echo $base_url;?>/{{x.product_image}}"
+                                            class="img img-responsive" width="70px" height="70px;">
+                                        <br />
+                                        <button class="btn btn-default btn-xs" ng-click="No_product_image(x)">
+                                            <?php echo $lang_pl_15;?> </button>
 
-                            <!-- update image to prevent load image much -->
+                                    </center>
+                                </span>
+                            </td>
 
                             <td>
                                 <b style="font-size:18px;">{{x.product_name}}
@@ -319,12 +268,15 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
             </div>
 
 
-            <!-- Pagination & per-page selection -->
-            <form class="form-inline">
-                <?=$lang_show?>
 
-                <select class="form-control" ng-model="perpage" ng-change="getlist(searchtext,'1',perpage, showImages)">
-                     <option value="10">10</option>
+
+
+            <form class="form-inline">
+                <div class="form-group">
+                    <?=$lang_show?>
+                    <select class="form-control" name="" id="" ng-model="perpage"
+                        ng-change="getlist(searchtext,'1',perpage)">
+                        <option value="10">10</option>
                         <option value="20">20</option>
                         <option value="30">30</option>
                         <option value="50">50</option>
@@ -337,15 +289,17 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
                         <option value="10000">10000</option>
                         <option value="100000">100000</option>
                         <option value="1000000">1000000</option>
-                </select>
+                    </select>
 
-                <?=$lang_page?>
-                <select class="form-control" ng-model="selectthispage"
-                    ng-change="getlist(searchtext, selectthispage, perpage, showImages)">
-                    <option ng-repeat="i in pagealladd" value="{{i.a}}">{{i.a}}</option>
-                </select>
+                    <?=$lang_page?>
+                    <select name="" id="" class="form-control" ng-model="selectthispage"
+                        ng-change="getlist(searchtext,selectthispage,perpage)">
+                        <option ng-repeat="i in pagealladd" value="{{i.a}}">{{i.a}}</option>
+                    </select>
+                </div>
+
+
             </form>
-
 
 
 
@@ -437,7 +391,7 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
 
                                     <td>{{x.product_name}}</td>
                                     <td>
-                                        <input type="number" placeholder="ຈຳນວນ" ng-model="x.product_num_relation"
+                                        <input type="number" placeholder="จำนวน" ng-model="x.product_num_relation"
                                             class="form-control" style="width:100px;">
                                     </td>
                                     <td>{{x.product_unit_name}}</td>
@@ -552,7 +506,11 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
                                     placeholder="<?=$lang_barcode?> a-z,0-9" class="form-control">
                                 <p></p>
                                 <?=$lang_picproduct?>
-                                <input type="file" name="product_image" accept="image/*" class="form-control" value="">
+                                <!-- <input type="file" name="product_image" accept="image/*" class="form-control" value=""> -->
+
+                                <input type="file" name="product_image" accept="image/*" capture="environment"
+                                    class="form-control">
+
                                 <p></p>
                                 <?=$lang_productname?>
                                 <input type="text" onkeypress="validate_pn(event)" name="product_name"
@@ -560,10 +518,8 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
                                 <p></p>
 
 
-                                <!-- <input type="hidden" id="product_date_end" name="product_date_end"
-                                    placeholder="<?php echo $lang_pl_37;?>" class="form-control"> -->
-
-                                
+                                <input type="hidden" id="product_date_end" name="product_date_end"
+                                    placeholder="<?php echo $lang_pl_37;?>" class="form-control">
 
                                 <?=$lang_productunit?>
                                 <select class="form-control" name="product_unit_id">
@@ -781,22 +737,30 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
                                     placeholder="<?=$lang_barcode?>" class="form-control">
                                 <p></p>
                                 <input type="hidden" name="product_image2" id="product_image2">
-                                <center ng-if="product_image!=''">
-                                    <img ng-src="<?php echo $base_url;?>/{{product_image}}" width="70px" height="70px;">
+
+                                <!-- change 22-11-2026 to handle missing image when update product_price -->
+
+                                <center ng-if="product_image">
+                                    <img ng-src="<?php echo rtrim($base_url, '/');?>/{{product_image}}"
+                                        onerror="this.style.display='none'" width="70px" height="70px;"
+                                        alt="Product Image">
 
                                 </center>
                                 <?=$lang_picproduct?>
-                                <input type="file" name="product_image" accept="image/*" class="form-control" value="">
+                                <input type="file" name="product_image" id="product_image" accept="image/*"
+                                    class="form-control" autocomplete="off">
+
+
+                                <!-- change 22-11-2026 -->
                                 <p></p>
                                 <?=$lang_productname?>
                                 <input type="text" onkeypress="validate_pn(event)" name="product_name" id="product_name"
                                     placeholder="<?=$lang_productname?>" class="form-control" required="required">
                                 <p></p>
 
-                                <!-- ວັນໝົດອາຍຸ
-                                <input type="text" name="product_date_end" id="product_date_end2"
+
+                                <input type="hidden" name="product_date_end" id="product_date_end2"
                                     placeholder="<?php echo $lang_pl_37;?>" class="form-control">
-                                -->
 
 
                                 <?=$lang_productunit?>
@@ -949,7 +913,7 @@ if($_SESSION['user_type']==4 || $_SESSION['user_type']==3 ) // this one update f
                         </div>
                         <div class="modal-body text-center">
                             <h1><b>
-                                    ກຳລັງດຳເນີນການ...
+                                    <?php echo $lang_pl_49;?>
                                 </b>
                             </h1>
                             <br />
@@ -1139,6 +1103,10 @@ app.controller('Index', function($scope, $http, $location) {
 
     });
 
+
+
+
+
     $scope.product_unit_id = '0';
 
     $scope.product_category_id = '0';
@@ -1280,6 +1248,12 @@ app.controller('Index', function($scope, $http, $location) {
     };
 
 
+
+
+
+
+
+
     $scope.Update_popup_pricenum = function(x) {
         $http.post("Productlist/Update_popup_pricenum", {
             product_id: x.product_id,
@@ -1309,120 +1283,74 @@ app.controller('Index', function($scope, $http, $location) {
 
 
 
-    // //start ค้นหาสินค้าทั้งหมด
-    // $scope.searchtextarray = [];
-    // $scope.searchtextarray2 = [];
-    // $scope.pregetlist = function() {
-
-    //     if ($scope.timeoutPromise) {
-    //         clearTimeout($scope.timeoutPromise);
-    //     }
-
-
-    //     console.log("Search text:", $scope.searchtext);
-    //     $scope.searchtextarray.push($scope.searchtext);
-    //     setTimeout(function() {
-    //         $scope.searchtextarray2.push($scope.searchtext);
-    //         if ($scope.searchtextarray2[0] == $scope.searchtextarray[$scope.searchtextarray.length -
-    //                 1]) {
-    //             $scope.getlist();
-    //         }
-    //         $scope.searchtextarray = [];
-    //         $scope.searchtextarray2 = [];
-    //     }, 1000);
-    // }
-    // //end ค้นหาสินค้าทั้งหมด
+    //start ค้นหาสินค้าทั้งหมด
+    $scope.searchtextarray = [];
+    $scope.searchtextarray2 = [];
+    $scope.pregetlist = function() {
+        $scope.searchtextarray.push($scope.searchtext);
+        setTimeout(function() {
+            $scope.searchtextarray2.push($scope.searchtext);
+            if ($scope.searchtextarray2[0] == $scope.searchtextarray[$scope.searchtextarray.length -
+                    1]) {
+                $scope.getlist();
+            }
+            $scope.searchtextarray = [];
+            $scope.searchtextarray2 = [];
+        }, 1000);
+    }
+    //end ค้นหาสินค้าทั้งหมด
 
 
-    // ================== Initialization ==================
-    $scope.searchtext = ''; // user input, set once
-    $scope.selectthispage = '1'; // current page
-    $scope.perpage = '10'; // items per page
-    $scope.showAllImages = false; // global toggle for images
-    $scope.showImages = false; // whether to load images for list
-    $scope.timeoutPromise = null; // debounce timer
-    $scope.list = []; // product list
-    $scope.pageall = 0; // total pages
-    $scope.numall = 0; // total items
-    $scope.pagealladd = []; // page array for dropdown
 
-    // ================== Debounced Search ==================
-   $scope.pregetlist = function() {
-        if ($scope.timeoutPromise) clearTimeout($scope.timeoutPromise);
 
-        $scope.timeoutPromise = setTimeout(function() {
-            $scope.$apply(function() {
-                // Set showImages = true to fetch images
-                $scope.getlist($scope.searchtext, $scope.selectthispage, $scope.perpage,
-                    true);
-            });
-        }, 300); // debounce 0.3s
-    };
 
-    // ================== Toggle All Images ==================
-    $scope.toggleAllImages = function() {
-        $scope.showAllImages = !$scope.showAllImages;
 
-        // Reset row-level image flags if hiding all
-        if (!$scope.showAllImages && $scope.list.length) {
-            $scope.list.forEach(function(x) {
-                x.showImage = false;
-            });
+
+
+    $scope.searchtext = '';
+    $scope.selectthispage = '1';
+    $scope.perpage = '10';
+    $scope.getlist = function(searchtext, page, perpage) {
+        $scope.list = false;
+        if (!searchtext) {
+            searchtext = '';
         }
 
-        // Reload list with updated image flag
-        $scope.getlist($scope.searchtext, $scope.selectthispage, $scope.perpage, $scope.showAllImages);
-    };
 
-    // ================== Toggle Row Image ==================
-    $scope.toggleRowImage = function(row) {
-        row.showImage = !row.showImage;
-    };
+        if (!page) {
+            var page = '1';
+        }
 
-    // ================== Unified getlist Function ==================
-    $scope.getlist = function(searchtext, page, perpage, loadImages) {
-        $scope.searchtext = searchtext || $scope.searchtext;
-        $scope.selectthispage = page || $scope.selectthispage;
-        $scope.perpage = perpage || $scope.perpage;
-        $scope.showImages = loadImages || false;
+        if (!perpage) {
+            var perpage = '10';
+        }
 
-        $scope.list = false; // reset list while loading
-
-        $http.post("Productlist/Get", {
+        $http.post("Productlist/get", {
             searchtext: $scope.searchtext,
             page: $scope.selectthispage,
-            perpage: $scope.perpage,
-            showImages: $scope.showImages
+            perpage: $scope.perpage
         }).success(function(data) {
-            $scope.list = data.list || [];
-            $scope.pageall = data.pageall || 0;
-            $scope.numall = data.numall || 0;
+            $scope.list = data.list;
+            $scope.pageall = data.pageall;
+            $scope.numall = data.numall;
 
-            // Initialize per-row showImage flags
-            $scope.list.forEach(function(x) {
-                x.showImage = false;
-            });
-
-            // Build pagination array for dropdown
             $scope.pagealladd = [];
-            for (var i = 1; i <= $scope.pageall; i++) {
+            for (i = 1; i <= $scope.pageall; i++) {
                 $scope.pagealladd.push({
                     a: i
                 });
             }
-        }).error(function(err) {
-            console.error("Failed to fetch product list:", err);
-            $scope.list = [];
-            $scope.pageall = 0;
-            $scope.numall = 0;
-            $scope.pagealladd = [];
+
+            //$scope.selectpage = page;
+            //$scope.selectthispage = $scope.page;
         });
     };
+    $scope.getlist('', '1');
 
-    $scope.getlist($scope.searchtext, $scope.selectthispage, $scope.perpage, $scope.showAllImages);
 
 
-    // ===============================================================
+
+
     $scope.Saveproduct = function(product_code, product_name, product_price, product_pricebase,
         product_category_id, supplier_id, product_score) {
         $http.post("Productlist/Add", {
@@ -1446,14 +1374,65 @@ app.controller('Index', function($scope, $http, $location) {
 
 
 
-    $(document).ready(function(e) {
-        $('#uploadImg').on('submit', (function(e) {
+    // $(document).ready(function(e) {
+    //     $('#uploadImg').on('submit', (function(e) {
+    //         e.preventDefault();
+    //         var formData = new FormData(this);
+    //         $('#Openeditloading').modal({
+    //             backdrop: "static",
+    //             keyboard: false
+    //         });
+    //         $.ajax({
+    //             type: 'POST',
+    //             url: 'Productlist/Add',
+    //             data: formData,
+    //             cache: false,
+    //             contentType: false,
+    //             processData: false,
+    //             success: function(data) {
+
+    //                 if (data == '1') {
+    //                     toastr.warning('<?php echo $lang_pl_55;?>');
+    //                     $('#Openeditloading').modal('hide');
+    //                 } else {
+    //                     toastr.success('<?php echo $lang_success;?>');
+    //                     $("#uploadImg")[0].reset();
+    //                     $('#Openadd').modal('hide');
+    //                     $scope.getlist();
+    //                     $('#Openeditloading').modal('hide');
+    //                 }
+
+    //             },
+    //             error: function(data) {
+    //                 console.log("error");
+    //                 console.log(data);
+    //             }
+    //         });
+    //     }));
+
+
+    // }); 
+
+
+
+    $(document).ready(function() {
+        $(document).off('submit', '#uploadImg');
+        $('#uploadImg').off('submit').on('submit', function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
+
+            if (window.__addingProduct) {
+                return false;
+            }
+            window.__addingProduct = true;
+
             var formData = new FormData(this);
+
             $('#Openeditloading').modal({
                 backdrop: "static",
                 keyboard: false
             });
+
             $.ajax({
                 type: 'POST',
                 url: 'Productlist/Add',
@@ -1462,39 +1441,146 @@ app.controller('Index', function($scope, $http, $location) {
                 contentType: false,
                 processData: false,
                 success: function(data) {
-                    if (data == '1') {
-                        toastr.warning('ມີສິນຄ້ານີ້ແລ້ວ');
-                        $('#Openeditloading').modal('hide');
+                    window.__addingProduct = false;
+                    $('#Openeditloading').modal('hide');
+
+                    if ($.trim(data) == '1') {
+                        toastr.warning('<?php echo $lang_pl_55;?>');
                     } else {
-                        toastr.success('<?php echo $lang_success;?>');
+                        var now = Date.now();
+                        if (!window.__lastAddToastTime || (now - window
+                                .__lastAddToastTime) > 1000) {
+                            window.__lastAddToastTime = now;
+                            toastr.clear();
+                            toastr.success('<?php echo $lang_success;?>');
+                        }
 
-
-                        $("#uploadImg")[0].reset();
+                        if ($("#uploadImg")[0]) {
+                            $("#uploadImg")[0].reset();
+                        }
                         $('#Openadd').modal('hide');
-                        $scope.getlist();
-                        $('#Openeditloading').modal('hide');
+
+                        var scope = angular.element('[ng-controller]').scope();
+                        if (scope && typeof scope.getlist === 'function') {
+                            scope.$applyAsync(function() {
+                                scope.getlist();
+                            });
+                        }
                     }
-
                 },
-                error: function(data) {
-                    console.log("error");
-                    console.log(data);
+                error: function(xhr) {
+                    window.__addingProduct = false;
+                    $('#Openeditloading').modal('hide');
+                    console.log("error", xhr.status, xhr.responseText);
                 }
-
             });
-        }));
-
-
+        });
     });
 
+
+
+    $(document).ready(function() {
+        $(document).off('submit', '#Updatedata');
+        $('#Updatedata').off('submit').on('submit', function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            if (window.__updatingProduct) {
+                return false;
+            }
+            window.__updatingProduct = true;
+
+            if (!$('#product_image2').val() && window.currentEditProductImage) {
+                $('#product_image2').val(window.currentEditProductImage);
+            }
+
+            var formData = new FormData(this);
+
+            $('#Openeditloading').modal({
+                backdrop: "static",
+                keyboard: false
+            });
+
+            $.ajax({
+                type: 'POST',
+                url: 'Productlist/Update',
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function(data) {
+                    window.__updatingProduct = false;
+                    $('#Openeditloading').modal('hide');
+                    $('#Openedit').modal('hide');
+
+                    var now = Date.now();
+                    if (!window.__lastUpdateToastTime || (now - window
+                            .__lastUpdateToastTime) > 1000) {
+                        window.__lastUpdateToastTime = now;
+                        toastr.clear();
+                        toastr.success('<?php echo $lang_success;?>');
+                    }
+
+                    var scope = angular.element('[ng-controller]').scope();
+                    if (scope && typeof scope.getlist === 'function') {
+                        scope.$applyAsync(function() {
+                            scope.getlist();
+                        });
+                    }
+                },
+                error: function(err) {
+                    window.__updatingProduct = false;
+                    $('#Openeditloading').modal('hide');
+                    console.log("Update error:", err);
+                }
+            });
+        });
+    });
+
+
+
+    // $scope.Editinputproduct = function(x) {
+    //     $('#Openedit').modal('show');
+    //     $("#product_id").val(x.product_id);
+    //     $("#product_code").val(x.product_code);
+    //     $("#product_name").val(x.product_name);
+    //     $("#product_date_end2").val(x.product_date_end);
+    //     $("#product_des").val(x.product_des);
+    //     $("#product_image2").val(x.product_image);
+    //     $("#product_price").val(x.product_price);
+    //     $("#product_wholesale_price").val(x.product_wholesale_price);
+    //     $("#product_price3").val(x.product_price3);
+    //     $("#product_price4").val(x.product_price4);
+    //     $("#product_price5").val(x.product_price5);
+    //     $("#product_pricebase").val(x.product_pricebase);
+    //     $("#product_category_id").val(x.product_category_id);
+    //     $("#product_unit_id").val(x.product_unit_id);
+    //     $("#product_score").val(x.product_score);
+    //     $("#zone_id").val(x.zone_id);
+    //     $("#count_stock").val(x.count_stock);
+    //     $("#supplier_id").val(x.supplier_id);
+    //     $("#product_num_min").val(x.product_num_min);
+    //     $("#is_course").val(x.is_course);
+    //     $("#product_weight").val(x.product_weight);
+
+    //     $scope.product_image = x.product_image;
+
+
+    // };
+
+
     $scope.Editinputproduct = function(x) {
+        var imgName = x.product_image || "";
+        window.currentEditProductImage = imgName;
+        $scope.product_image = imgName;
+
         $('#Openedit').modal('show');
         $("#product_id").val(x.product_id);
         $("#product_code").val(x.product_code);
         $("#product_name").val(x.product_name);
-       // $("#product_date_end2").val(x.product_date_end);
+        $("#product_date_end2").val(x.product_date_end);
         $("#product_des").val(x.product_des);
-        $("#product_image2").val(x.product_image);
+        $("#product_image2").val(imgName);
         $("#product_price").val(x.product_price);
         $("#product_wholesale_price").val(x.product_wholesale_price);
         $("#product_price3").val(x.product_price3);
@@ -1510,10 +1596,6 @@ app.controller('Index', function($scope, $http, $location) {
         $("#product_num_min").val(x.product_num_min);
         $("#is_course").val(x.is_course);
         $("#product_weight").val(x.product_weight);
-
-        $scope.product_image = x.product_image;
-
-
     };
 
     $scope.Cancelproduct = function(product_id) {
@@ -1611,68 +1693,26 @@ app.controller('Index', function($scope, $http, $location) {
 
 
 
-    // original code ========================
 
-    // $("form#formexcel").submit(function() {
-    //     $scope.uploadexcel = '1';
-    //     var formData = new FormData($(this)[0]);
-    //     $.ajax({
-    //         type: "POST",
-    //         url: "Productlist/uploadexcel",
-    //         data: formData,
-    //         processData: false,
-    //         contentType: false,
-    //         success: function() {
-    //             toastr.success('<?=$lang_success?>');
-    //             $('#Modalexcel').modal('hide');
-    //             $scope.uploadexcel = '0';
-    //             $scope.getlist('', '1');
-    //         }
-    //     });
-    // });
 
-    // original code ========================
-// updated code with detailed logging ========================
-
-    $("form#formexcel").submit(function(e) {
-        e.preventDefault(); // prevent normal form submit
-        console.log("🟢 Form submit triggered.");
-
+    $("form#formexcel").submit(function() {
         $scope.uploadexcel = '1';
-        console.log("uploadexcel flag set:", $scope.uploadexcel);
-
         var formData = new FormData($(this)[0]);
-        console.log("FormData created:", formData);
-
         $.ajax({
             type: "POST",
             url: "Productlist/uploadexcel",
             data: formData,
             processData: false,
             contentType: false,
-            beforeSend: function() {
-                console.log("🚀 Sending AJAX request to Productlist/uploadexcel ...");
-            },
-            success: function(response) {
-                console.log("✅ AJAX success. Response:", response);
+            success: function() {
                 toastr.success('<?=$lang_success?>');
                 $('#Modalexcel').modal('hide');
                 $scope.uploadexcel = '0';
-                console.log("uploadexcel flag reset:", $scope.uploadexcel);
                 $scope.getlist('', '1');
-            },
-            error: function(xhr, status, error) {
-                console.error("❌ AJAX error:", status, error);
-                console.log("Response text:", xhr.responseText);
-            },
-            complete: function() {
-                console.log("🔄 AJAX request completed.");
             }
         });
     });
 
-
-    // updated code with detailed logging ========================
 
 
 

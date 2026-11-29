@@ -88,8 +88,8 @@ $imgname = "pic/product_image/".$_SESSION['owner_id']."/".time().md5($_FILES["pr
     $photoX = ImagesX($images_orig);
     $photoY = ImagesY($images_orig);
 
-    if($photoX >=3200){
-      $width=3200; //*** Fix Width & Heigh (Autu caculate) ***//
+    if($photoX >=400){
+      $width=400; //*** Fix Width & Heigh (Autu caculate) ***//
     }else{
       $width=$photoX;
     }
@@ -128,7 +128,7 @@ $data['product_pricebase'] = $_POST['product_pricebase'];
 $data['product_category_id'] = $_POST['product_category_id'];
 $data['product_unit_id'] = $_POST['product_unit_id'];
 $data['supplier_id'] = $_POST['supplier_id'];
-$data['product_score'] = $_POST['product_score'];
+// $data['product_score'] = $_POST['product_score'];
 $data['zone_id'] = $_POST['zone_id'];
 // $data['count_stock'] = $_POST['count_stock'];
 
@@ -184,8 +184,8 @@ $imgname = "pic/product_image/".$_SESSION['owner_id']."/".time().md5($_FILES["pr
     $photoX = ImagesX($images_orig);
     $photoY = ImagesY($images_orig);
 
-    if($photoX >=3200){
-      $width=3200; //*** Fix Width & Heigh (Autu caculate) ***//
+    if($photoX >=400){
+      $width=400; //*** Fix Width & Heigh (Autu caculate) ***//
     }else{
       $width=$photoX;
     }
@@ -202,7 +202,12 @@ $imgname = "pic/product_image/".$_SESSION['owner_id']."/".time().md5($_FILES["pr
 
 
 }else{
- $data['product_image']  = $_POST['product_image2'];
+ // $data['product_image']  = $_POST['product_image2'];
+
+	// use for php 7
+	// $data['product_image'] = $_POST['product_image2'] ?? '';
+	// use for php 5
+	$data['product_image'] = isset($_POST['product_image2']) ? $_POST['product_image2'] : '';
 }
 
 $data['product_id'] =  $_POST['product_id'];
@@ -459,164 +464,15 @@ echo  $this->productlist_model->Update_popup_pricenum($data);
 
 
 
-// original code ============================================
-
-//     function Uploadexcel()
-//     {
-// $time = time().$_SESSION['owner_id'];
-
-// if(move_uploaded_file($_FILES["excel"]["tmp_name"], "upload/" . $time.'.csv'))
-// {
-// $file = 'upload/'.$time.'.csv';
-
-// $fileopen = fopen($file, "r");
-// //$data = fgetcsv( $fileopen , 3, ',' );
-
-// $i=0;
-// while (($dataexcel = fgetcsv($fileopen, 1000, ",")) !== FALSE) {
-// if($i>0){
 
 
-
-
-// if($dataexcel[0] ==null){
-// $data['product_code'] = rand(100000,999999);
-// }else{
-// 	$data['product_code'] = str_replace(' ', '', $dataexcel[0]);
-// }
-
-
-// if($dataexcel[1] ==null){
-// $data['product_name'] = '0';
-// }else{
-// 	$data['product_name'] = $dataexcel[1];
-// }
-
-
-
-// if($dataexcel[2] ==null){
-// $data['product_stock_num'] = '';
-// }else{
-// 	$data['product_stock_num'] = $dataexcel[2];
-// }
-
-
-
-
-// if($dataexcel[3] ==null){
-// 	$data['product_pricebase'] = '0';
-// }else{
-// 	$data['product_pricebase']  = $dataexcel[3];
-// }
-
-
-// if($dataexcel[4] ==null){
-// $data['product_price'] = '0';
-// }else{
-// 	$data['product_price'] = $dataexcel[4];
-// }
-
-
-
-
-
-// if($dataexcel[5] ==null){
-// $data['product_wholesale_price'] = '0';
-// }else{
-// 	$data['product_wholesale_price'] = $dataexcel[5];
-// }
-
-
-// if($dataexcel[6] ==null){
-// $data['product_price3'] = '0';
-// }else{
-// 	$data['product_price3'] = $dataexcel[6];
-// }
-
-
-// if($dataexcel[7] ==null){
-// $data['product_price4'] = '0';
-// }else{
-// 	$data['product_price4'] = $dataexcel[7];
-// }
-
-
-// if($dataexcel[8] ==null){
-// $data['product_price5'] = '0';
-// }else{
-// 	$data['product_price5'] = $dataexcel[8];
-// }
-
-
-// if($dataexcel[9] ==null){
-// $data['product_score'] = '0';
-// }else{
-// 	$data['product_score'] = $dataexcel[9];
-// }
-
-
-// if($dataexcel[10] ==null){
-// $data['product_des'] = '';
-// }else{
-// 	$data['product_des'] = $dataexcel[10];
-// }
-
-
-
-// $data['product_category_id'] = $_POST['product_category_id'];
-// $data['product_image']  = '';
-
-
-// $data['supplier_id'] = '';
-// $data['zone_id'] = '';
-// $data['product_date_end'] = '';
-// $data['product_date_end2'] = '';
-// $data['product_unit_id'] = '';
-// $data['product_num_min'] = '';
-
-
-
-// $data['count_stock'] = 0;
-// $data['is_course'] = 0;
-// $data['product_weight'] = '0';
-
-
-
-//  $success = $this->productlist_model->Add($data);
-
-// }
-// $i=1;
-// }
-
-// fclose($fileopen);
-
-
-
-// }else{
-// 	echo 'no';
-// }
-
-// }
-
-// end original code ==================================
-
-
-// update code ===========================================================
-function Uploadexcel()
+    function Uploadexcel()
     {
 $time = time().$_SESSION['owner_id'];
 
-$upload_path = FCPATH . 'upload/';  // ✅ use absolute path (CodeIgniter constant)
-
-// ✅ make sure the folder exists
-if (!is_dir($upload_path)) {
-    mkdir($upload_path, 0755, true);
-}
-
-
-
-if (move_uploaded_file($_FILES["excel"]["tmp_name"], $upload_path . $time . '.csv')) {
-    $file = $upload_path . $time . '.csv';
+if(move_uploaded_file($_FILES["excel"]["tmp_name"], "upload/" . $time.'.csv'))
+{
+$file = 'upload/'.$time.'.csv';
 
 $fileopen = fopen($file, "r");
 //$data = fgetcsv( $fileopen , 3, ',' );
@@ -625,40 +481,97 @@ $i=0;
 while (($dataexcel = fgetcsv($fileopen, 1000, ",")) !== FALSE) {
 if($i>0){
 
- // Skip empty rows entirely
-        if (empty(array_filter($dataexcel))) {
-            continue;
-        }
 
-// Use isset() to avoid "Undefined offset" errors
-$data['product_code'] = isset($dataexcel[0]) && $dataexcel[0] != null
-    ? str_replace(' ', '', $dataexcel[0])
-    : rand(100000, 999999);
 
-$data['product_name'] = isset($dataexcel[1]) && $dataexcel[1] != null
-    ? $dataexcel[1]
-    : '0';
 
-$data['product_stock_num'] = isset($dataexcel[2]) ? $dataexcel[2] : '';
+if($dataexcel[0] ==null){
+$data['product_code'] = rand(100000,999999);
+}else{
+	$data['product_code'] = str_replace(' ', '', $dataexcel[0]);
+}
 
-$data['product_pricebase'] = isset($dataexcel[3]) ? $dataexcel[3] : '0';
 
-$data['product_price'] = isset($dataexcel[4]) ? $dataexcel[4] : '0';
+if($dataexcel[1] ==null){
+$data['product_name'] = '0';
+}else{
+	$data['product_name'] = $dataexcel[1];
+}
 
-$data['product_wholesale_price'] = isset($dataexcel[5]) ? $dataexcel[5] : '0';
 
-$data['product_price3'] = isset($dataexcel[6]) ? $dataexcel[6] : '0';
 
-$data['product_price4'] = isset($dataexcel[7]) ? $dataexcel[7] : '0';
+if($dataexcel[2] ==null){
+$data['product_stock_num'] = '';
+}else{
+	$data['product_stock_num'] = $dataexcel[2];
+}
 
-$data['product_price5'] = isset($dataexcel[8]) ? $dataexcel[8] : '0';
 
-$data['product_score'] = isset($dataexcel[9]) ? $dataexcel[9] : '0';
 
-$data['product_des'] = isset($dataexcel[10]) ? $dataexcel[10] : '';
+
+if($dataexcel[3] ==null){
+	$data['product_pricebase'] = '0';
+}else{
+	$data['product_pricebase']  = $dataexcel[3];
+}
+
+
+if($dataexcel[4] ==null){
+$data['product_price'] = '0';
+}else{
+	$data['product_price'] = $dataexcel[4];
+}
+
+
+
+
+
+if($dataexcel[5] ==null){
+$data['product_wholesale_price'] = '0';
+}else{
+	$data['product_wholesale_price'] = $dataexcel[5];
+}
+
+
+if($dataexcel[6] ==null){
+$data['product_price3'] = '0';
+}else{
+	$data['product_price3'] = $dataexcel[6];
+}
+
+
+if($dataexcel[7] ==null){
+$data['product_price4'] = '0';
+}else{
+	$data['product_price4'] = $dataexcel[7];
+}
+
+
+if($dataexcel[8] ==null){
+$data['product_price5'] = '0';
+}else{
+	$data['product_price5'] = $dataexcel[8];
+}
+
+
+if($dataexcel[9] ==null){
+$data['product_score'] = '0';
+}else{
+	$data['product_score'] = $dataexcel[9];
+}
+
+
+if($dataexcel[10] ==null){
+$data['product_des'] = '';
+}else{
+	$data['product_des'] = $dataexcel[10];
+}
+
+
 
 $data['product_category_id'] = $_POST['product_category_id'];
 $data['product_image']  = '';
+
+
 $data['supplier_id'] = '';
 $data['zone_id'] = '';
 $data['product_date_end'] = '';
@@ -690,7 +603,12 @@ fclose($fileopen);
 
 }
 
-// update code =======================================================
+
+
+
+
+
+
 
     function Delete()
     {
