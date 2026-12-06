@@ -1,3 +1,49 @@
+<style>
+.qr-pair-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    font-family: 'Phetsarath OT', sans-serif;
+}
+
+.bcel-qr-card {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 14px;
+    border: 2px dashed #007bff;
+    border-radius: 14px;
+    background-color: #ffffff;
+    font-family: 'Phetsarath OT', sans-serif;
+    width: 190px;
+    box-sizing: border-box;
+}
+
+.bcel-qr-title {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    font-family: 'Phetsarath OT', sans-serif;
+}
+
+.bcel-qr-title small {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bcel-qr-card img {
+    display: block;
+    margin: 0 auto;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+</style>
+
+
 <div class="col-md-12" ng-app="firstapp" ng-controller="Index">
 
 
@@ -139,7 +185,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <!-- <tr>
                         <td>
 
 
@@ -151,7 +197,72 @@
                                 ປ່ຽນ QR ຮ້ານ
                             </button>
                         </td>
+                    </tr> -->
+                    <!-- update -->
+                    <!-- <tr>
+                        <td>
+                            <img ng-if="x.owner_qr != ''" ng-src="<?php echo $base_url; ?>/{{x.owner_qr}}"
+                                style="height:50px;">
+
+                            <span ng-if="x.owner_emvco_string" class="badge badge-success"
+                                style="margin-left:5px; background-color:#198754; color:#ffffff; padding:3px 8px; border-radius:4px; font-family:'Phetsarath OT', sans-serif;">
+                                EMVCo Ready
+                            </span>
+
+                            <button class="btn btn-warning" type="button" ng-click="Updateqrmodal(x)">
+                                ປ່ຽນ QR ຮ້ານ
+                            </button>
+                        </td>
+                    </tr> -->
+
+                    <!-- <tr>
+                        <td>
+                            <img ng-if="x.owner_qr != ''" ng-src="<?php echo $base_url; ?>/{{x.owner_qr}}"
+                                style="height:50px;">
+
+                            <span ng-if="x.owner_emvco_string" class="badge badge-success"
+                                style="margin-left:5px; background-color:#198754; color:#ffffff; padding:4px 8px; border-radius:4px; font-family:'Phetsarath OT', sans-serif;"
+                                title="{{x.owner_emvco_string}}">
+                                QR image
+                            </span>
+
+                            <button class="btn btn-warning" type="button" ng-click="Updateqrmodal(x)">
+                                ປ່ຽນ QR ຮ້ານ
+                            </button>
+                        </td>
+                    </tr> -->
+
+                    <tr>
+                        <td>
+                            <div class="qr-pair-wrap">
+                                <!-- 1. Saved QR image from owner_qr -->
+                                <div ng-if="x.owner_qr" class="bcel-qr-card">
+                                    <div class="bcel-qr-title">
+                                        ສະແກນຈ່າຍຜ່ານ BCEL One
+                                        <small>QR Image</small>
+                                    </div>
+                                    <img ng-src="<?php echo $base_url; ?>/{{x.owner_qr}}" alt="Owner QR Image">
+                                </div>
+
+                                <!-- 2. EMVCo string rendered as a QR image -->
+                                <div ng-if="x.owner_emvco_string" class="bcel-qr-card">
+                                    <div class="bcel-qr-title">
+                                        ສະແກນຈ່າຍຜ່ານ BCEL One
+                                        <small>(Dynamic)</small>
+                                    </div>
+                                    <emvco-qr-img payload="x.owner_emvco_string" size="150"></emvco-qr-img>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 8px; font-family: 'Phetsarath OT', sans-serif;">
+                                <button class="btn btn-warning btn-sm" type="button" ng-click="Updateqrmodal(x)">
+                                    ປ່ຽນ QR ຮ້ານ
+                                </button>
+                            </div>
+                        </td>
                     </tr>
+
+                    <!-- update -->
                 </tbody>
             </table>
 
@@ -329,7 +440,7 @@
 
     <!-- QR Upload Modal -->
 
-    <div class="modal fade" id="updateqrmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <!-- <div class="modal fade" id="updateqrmodal" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -351,9 +462,45 @@
                 </div>
             </div>
         </div>
+    </div> -->
+
+    <div class="modal fade" id="updateqrmodal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content" style="font-family: 'Phetsarath OT';">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">ອັບໂຫຼດ QR</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadQrImg" enctype="multipart/form-data">
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>ອັບໂຫຼດ QR Code</label>
+                                <input type="file" name="owner_qr" class="form-control" accept="image/*" required>
+                            </div>
+                            <!-- <div class="form-group">
+                                <label for="qr_emvco_input">EMVCo QR String</label>
+                                <input type="text" id="qr_emvco_input" name="owner_emvco_string" class="form-control"
+                                    placeholder="Auto-filled on select, or paste 000201... manually">
+                            </div> -->
+                            <!--  -->
+                            <div class="form-group" style="font-family: 'Phetsarath OT', sans-serif;">
+                                <label for="qr_emvco_input">EMVCo QR String</label>
+                                <input type="text" id="qr_emvco_input" name="owner_emvco_string" class="form-control"
+                                    placeholder="Auto-filled from selected QR image" disabled>
+                            </div>
+                            <!--  -->
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="submit-btn btn btn-primary">ບັນທຶກ QR Code</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-
 
     <!-- change QR payment -->
 
@@ -558,6 +705,58 @@
 
 <script>
 var app = angular.module('firstapp', []);
+// add new with emvco string ==========================
+app.directive('emvcoQrImg', function() {
+    function renderViaGlobalQrLib(value, pxSize) {
+        if (typeof qrcode !== 'function') {
+            return '';
+        }
+        var qr = qrcode(0, 'M');
+        qr.addData(value, 'Byte');
+        qr.make();
+
+        var moduleCount = qr.getModuleCount();
+        var cellSize = Math.max(2, Math.floor(pxSize / moduleCount));
+        return qr.createDataURL(cellSize, 4);
+    }
+
+    function renderViaFallback(value, pxSize) {
+        return 'https://quickchart.io/qr?size=' + pxSize + '&margin=1&text=' + encodeURIComponent(value);
+    }
+
+    return {
+        restrict: 'E',
+        scope: {
+            payload: '=',
+            size: '@'
+        },
+        template: '<img ng-if="qrSrc" ng-src="{{qrSrc}}" alt="EMVCo QR" style="display:block; margin:0 auto; height:auto;" ng-style="{\'max-width\': (size || 150) + \'px\', width: \'100%\'}">',
+        link: function(scope) {
+            function updateQr() {
+                var value = (scope.payload || '').trim();
+                var pxSize = parseInt(scope.size, 10) || 150;
+
+                if (!value) {
+                    scope.qrSrc = '';
+                    return;
+                }
+
+                try {
+                    var dataUrl = renderViaGlobalQrLib(value, pxSize);
+                    scope.qrSrc = dataUrl || renderViaFallback(value, pxSize);
+                } catch (e) {
+                    console.warn('emvcoQrImg local encode failed, using fallback:', e);
+                    scope.qrSrc = renderViaFallback(value, pxSize);
+                }
+            }
+
+            scope.$watch('payload', updateQr);
+            scope.$watch('size', updateQr);
+        }
+    };
+});
+// add new with emvco string ==========================
+
 app.controller('Index', function($scope, $http, $location) {
     $scope.bankaccount = '';
     $scope.cfwd = false;
@@ -745,76 +944,192 @@ app.controller('Index', function($scope, $http, $location) {
 
     });
 
+    // add new with emvco string ==========================
+    $scope.qrModalData = {
+        owner_id: '',
+        owner_emvco_string: ''
+    };
 
+    function decodeQrFromFile(file) {
+        return new Promise(function(resolve) {
+            if (!file || typeof jsQR !== 'function') {
+                resolve('');
+                return;
+            }
 
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    var maxSide = 1000;
+                    var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    var width = Math.max(1, Math.round(img.width * scale));
+                    var height = Math.max(1, Math.round(img.height * scale));
+
+                    var canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    var imageData = ctx.getImageData(0, 0, width, height);
+                    var decoded = jsQR(imageData.data, width, height, {
+                        inversionAttempts: 'attemptBoth'
+                    });
+
+                    resolve(decoded && decoded.data ? decoded.data.trim() : '');
+                };
+                img.onerror = function() {
+                    resolve('');
+                };
+                img.src = e.target.result;
+            };
+            reader.onerror = function() {
+                resolve('');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 
     $scope.Updateqrmodal = function(x) {
-        $scope.owner_id_qr = x.owner_id;
-        console.log("Opening QR modal for owner_id:", x.owner_id);
+        if (!x) {
+            return;
+        }
+
+        $scope.activeQrOwnerId = x.owner_id;
+        $scope.activeQrRow = x;
+        $scope.qrModalData = {
+            owner_id: x.owner_id,
+            owner_emvco_string: x.owner_emvco_string || ''
+        };
+
+        var emvcoInput = document.getElementById('qr_emvco_input');
+        if (emvcoInput) {
+            emvcoInput.value = x.owner_emvco_string || '';
+        }
+
+        var fileInput = document.querySelector('#uploadQrImg input[name="owner_qr"]');
+        if (fileInput) {
+            fileInput.value = '';
+            fileInput.onchange = function() {
+                var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+                if (!file) {
+                    return;
+                }
+
+                decodeQrFromFile(file).then(function(emvcoText) {
+                    if (emvcoText) {
+                        $scope.$applyAsync(function() {
+                            $scope.qrModalData.owner_emvco_string = emvcoText;
+                        });
+                        if (emvcoInput) {
+                            emvcoInput.value = emvcoText;
+                        }
+                    }
+                });
+            };
+        }
+
         $('#updateqrmodal').modal('show');
     };
 
-    $(document).ready(function() {
+    $(document).off('submit', '#uploadQrImg').on('submit', '#uploadQrImg', function(e) {
+        e.preventDefault();
 
-        var targetActionUrl = "<?php echo base_url('storemanager/brand/addqr_with_emvco'); ?>";
+        var url = '<?php echo $base_url; ?>/storemanager/brand/addqr_with_emvco';
+        var formData = new FormData(this);
+        var ownerId = $scope.activeQrOwnerId || ($scope.qrModalData && $scope.qrModalData.owner_id) ||
+            '';
+        formData.set('owner_id', ownerId);
 
-        $('#uploadQrImg').on('submit', function(e) {
-            e.preventDefault();
+        var emvcoInput = document.getElementById('qr_emvco_input');
+        var emvcoVal = emvcoInput ?
+            emvcoInput.value.trim() :
+            (($scope.qrModalData && $scope.qrModalData.owner_emvco_string) || '').trim();
+        formData.set('owner_emvco_string', emvcoVal);
 
-            var formData = new FormData(this);
-            formData.set("owner_id", $scope.owner_id_qr);
+        var langSuccess =
+            <?php echo json_encode(isset($lang_success) ? $lang_success : 'ບັນທຶກສຳເລັດ'); ?>;
+        var langError =
+            <?php echo json_encode(isset($lang_error) ? $lang_error : 'ບັນທຶກບໍ່ສຳເລັດ'); ?>;
 
-            console.log("Submitting form data to URL:", targetActionUrl);
-
-            $.ajax({
-                type: 'POST',
-                url: targetActionUrl,
-                data: formData,
-                cache: false,
-                contentType: false,
-                processData: false,
-                dataType: 'json',
-                success: function(data) {
-                    console.log("Upload success:", data);
-
-                    if (data.status === 'success') {
-                        // Dynamically update the QR image preview using PHP base_url inline
-                        $('#ownerQrPreview').attr('src',
-                            "<?php echo base_url(); ?>" + data.path);
-
-                        // Toastr success notification using your language variable
-                        toastr.success(
-                            '<?php echo isset($lang_success) ? $lang_success : "Successfully saved"; ?>'
-                        );
-                    } else {
-                        toastr.error(data.message || 'Could not save data.');
-                    }
-
-                    $("#uploadQrImg")[0].reset();
-
-                    var scope = angular.element($('#uploadQrImg')).scope();
-                    if (scope) {
-                        scope.$apply(function() {
-                            if (typeof scope.get === 'function') {
-                                scope.get(); // Refresh table view data
-                            }
-                        });
-                    }
-
-                    // Blur and hide modal safely
-                    $('#updateqrmodal').find(':focus').blur();
-                    $('#updateqrmodal').modal('hide');
-                },
-                error: function(xhr, status, error) {
-                    console.error("Upload error:", status, error, xhr.responseText);
-                    toastr.error('Failed to connect to server.');
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function(res) {
+                var isSuccess = !res || res.status === 'success' || res.status === true ||
+                    res.success === true;
+                if (!isSuccess) {
+                    toastr.error((res && res.message) || langError);
+                    return;
                 }
-            });
+
+                var newEmvco = (res && res.emvco_string !== undefined && res
+                        .emvco_string !== null) ?
+                    String(res.emvco_string).trim() :
+                    emvcoVal;
+
+                var returnedQr = (res && (res.path || res.owner_qr || res.qr_path || res
+                    .image)) || '';
+                var currentQr = ($scope.activeQrRow && $scope.activeQrRow.owner_qr) || '';
+                var baseQrPath = String(returnedQr || currentQr).split('?')[0].replace(
+                    /^\/+/, '');
+                var bustedQrPath = baseQrPath ? (baseQrPath + '?_t=' + Date.now()) : '';
+
+                function applyRowUpdates() {
+                    if ($scope.qrModalData) {
+                        $scope.qrModalData.owner_emvco_string = newEmvco;
+                    }
+
+                    if ($scope.activeQrRow) {
+                        if (bustedQrPath) {
+                            $scope.activeQrRow.owner_qr = bustedQrPath;
+                        }
+                        $scope.activeQrRow.owner_emvco_string = newEmvco;
+                    }
+
+                    var listCandidates = [$scope.datalist, $scope.storeList, $scope.list,
+                        $scope.data
+                    ];
+                    for (var i = 0; i < listCandidates.length; i++) {
+                        var arr = listCandidates[i];
+                        if (Array.isArray(arr)) {
+                            for (var j = 0; j < arr.length; j++) {
+                                var row = arr[j];
+                                if (row && String(row.owner_id) === String(ownerId)) {
+                                    if (bustedQrPath) {
+                                        row.owner_qr = bustedQrPath;
+                                    }
+                                    row.owner_emvco_string = newEmvco;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (!$scope.$$phase) {
+                    $scope.$apply(applyRowUpdates);
+                } else {
+                    applyRowUpdates();
+                }
+
+                toastr.success((res && res.message) || langSuccess);
+                $('#updateqrmodal').modal('hide');
+            },
+            error: function(xhr, status, err) {
+                console.error('Upload failed:', status, err, xhr.responseText);
+                toastr.error(langError);
+            }
         });
     });
 
 
-
+    // add new with emvco string ==========================
 
 
 

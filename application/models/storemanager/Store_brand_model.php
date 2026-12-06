@@ -115,6 +115,9 @@ $this->db->update("branch", $data5);
 
 //   }
 
+
+
+
 // public function Addimg($data)
 // {
 //     $this->db->where('owner_id', $data['owner_id']);
@@ -126,9 +129,6 @@ $this->db->update("branch", $data5);
 //     if(isset($data['owner_qr'])) {
 //         $updateData['owner_qr'] = $data['owner_qr'];
 //     }
-
-//     // Add this block to include the EMVCo string in the update
-//     // Ensures owner_emvco_string gets updated along with the QR path
 //     if(isset($data['owner_emvco_string'])) {
 //         $updateData['owner_emvco_string'] = $data['owner_emvco_string'];
 //     }
@@ -146,33 +146,38 @@ $this->db->update("branch", $data5);
 //     return false; // nothing to update
 // }
 
-
 public function Addimg($data)
 {
-    $this->db->where('owner_id', $data['owner_id']);
+    $owner_id = isset($data['owner_id']) ? (int) $data['owner_id'] : 0;
+    if ($owner_id <= 0) {
+        return false;
+    }
 
     $updateData = array();
-    if(isset($data['owner_logo'])) {
+
+    if (!empty($data['owner_logo'])) {
         $updateData['owner_logo'] = $data['owner_logo'];
     }
-    if(isset($data['owner_qr'])) {
+
+    if (!empty($data['owner_qr'])) {
         $updateData['owner_qr'] = $data['owner_qr'];
     }
-    if(isset($data['owner_emvco_string'])) {
-        $updateData['owner_emvco_string'] = $data['owner_emvco_string'];
+
+    if (!empty($data['owner_emvco_string'])) {
+        $updateData['owner_emvco_string'] = trim((string) $data['owner_emvco_string']);
     }
 
-    if(!empty($updateData)){
-        $success = $this->db->update("owner", $updateData);
-        if($success){
+    if (!empty($updateData)) {
+        $this->db->where('owner_id', $owner_id);
+        $success = $this->db->update('owner', $updateData);
+
+        if ($success) {
             $this->session->set_userdata($updateData);
             return true;
-        } else {
-            return false;
         }
     }
 
-    return false; // nothing to update
+    return false;
 }
 
 
