@@ -238,7 +238,7 @@
                                 <!-- 1. Saved QR image from owner_qr -->
                                 <div ng-if="x.owner_qr" class="bcel-qr-card">
                                     <div class="bcel-qr-title">
-                                        ສະແກນຈ່າຍຜ່ານ BCEL One
+                                        ສະແກນຈ່າຍຜ່ານ QR ຮ້ານ ແບບໃສ່ຈຳນວນ
                                         <small>QR Image</small>
                                     </div>
                                     <img ng-src="<?php echo $base_url; ?>/{{x.owner_qr}}" alt="Owner QR Image">
@@ -247,7 +247,7 @@
                                 <!-- 2. EMVCo string rendered as a QR image -->
                                 <div ng-if="x.owner_emvco_string" class="bcel-qr-card">
                                     <div class="bcel-qr-title">
-                                        ສະແກນຈ່າຍຜ່ານ BCEL One
+                                        ສະແກນຈ່າຍຜ່ານ QR ຮ້ານ ແບບ link ມູນຄ່າ auto
                                         <small>(Dynamic)</small>
                                     </div>
                                     <emvco-qr-img payload="x.owner_emvco_string" size="150"></emvco-qr-img>
