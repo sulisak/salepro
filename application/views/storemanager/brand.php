@@ -245,20 +245,22 @@
                                 </div>
 
                                 <!-- 2. EMVCo string rendered as a QR image -->
-                                <div ng-if="x.owner_emvco_string" class="bcel-qr-card">
-                                    <div class="bcel-qr-title">
+                                <div ng-if="x.owner_emvco_string" class="bcel-qr-card"
+                                    style="font-family: 'Phetsarath OT', sans-serif;">
+                                    <div class="bcel-qr-title"
+                                        style="color: #dc2626; font-family: 'Phetsarath OT', sans-serif;">
                                         ສະແກນຈ່າຍຜ່ານ QR ຮ້ານ ແບບ link ມູນຄ່າ auto
-                                        <small>(Dynamic)</small>
+                                        <small
+                                            style="color: #dc2626; font-family: 'Phetsarath OT', sans-serif;">(Dynamic)</small>
                                     </div>
                                     <emvco-qr-img payload="x.owner_emvco_string" size="150"></emvco-qr-img>
                                 </div>
-                            </div>
 
-                            <div style="margin-top: 8px; font-family: 'Phetsarath OT', sans-serif;">
-                                <button class="btn btn-warning btn-sm" type="button" ng-click="Updateqrmodal(x)">
-                                    ປ່ຽນ QR ຮ້ານ
-                                </button>
-                            </div>
+                                <div style="margin-top: 8px; font-family: 'Phetsarath OT', sans-serif;">
+                                    <button class="btn btn-warning btn-sm" type="button" ng-click="Updateqrmodal(x)">
+                                        ປ່ຽນ QR ຮ້ານ
+                                    </button>
+                                </div>
                         </td>
                     </tr>
 
